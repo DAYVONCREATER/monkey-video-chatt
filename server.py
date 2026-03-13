@@ -1,6 +1,7 @@
 import asyncio
 import websockets
 import json
+import os
 from collections import deque
 
 queue = deque()
@@ -54,8 +55,9 @@ async def handler(ws):
             del connections[id]
 
 async def main():
-    async with websockets.serve(handler, "0.0.0.0", 3000):
-        print("Server running on ws://0.0.0.0:3000")
+    port = int(os.environ.get('PORT', 3000))
+    async with websockets.serve(handler, "0.0.0.0", port):
+        print(f"Server running on ws://0.0.0.0:{port}")
         await asyncio.Future()  # run forever
 
 if __name__ == "__main__":
