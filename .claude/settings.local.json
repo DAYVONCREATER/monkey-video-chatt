@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:new123movies.org)",
+      "Read(//c/Users/gg45a/Pictures/Feedback/**)",
+      "Read(//c/Users/gg45a/Pictures/**)"
+    ]
+  }
+}
